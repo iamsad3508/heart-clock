@@ -73,4 +73,4 @@ const MAX_HEIGHT_RATIO = 0.70;
 
 ## 许可证 / License
 
-MIT。原始设计与实现在 `LICENSE` 中标注为 © 2016-2017 MaysWind；昼夜主题与动画修正 © 2026 iamsad3508。
+MIT © 2026 iamsad3508。
