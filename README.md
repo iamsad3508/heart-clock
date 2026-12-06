@@ -1,11 +1,13 @@
 # 心形时钟 · Heart Clock
 
+**🔗 在线演示 Live demo → <https://iamsad3508.github.io/heart-clock/>**
+
 一个用红心拼成的数字时钟：纯 Canvas、零依赖、单个 HTML 文件。背景会跟着真实时间自动在**白昼/夜晚**之间平滑切换。
 
 A heart-shaped dot-matrix clock. Plain Canvas, no dependencies, one HTML file. The background fades automatically between **light and dark** according to local time.
 
 <p align="center">
-  <img src="screenshots/demo.gif" width="760" alt="心形时钟动画演示 / heart clock demo">
+  <img src="screenshots/demo.gif" width="720" alt="心形时钟动画演示 / heart clock demo">
 </p>
 
 | 白天 Day | 夜晚 Night |
