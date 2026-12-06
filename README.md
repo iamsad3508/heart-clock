@@ -4,6 +4,10 @@
 
 A heart-shaped dot-matrix clock. Plain Canvas, no dependencies, one HTML file. The background fades automatically between **light and dark** according to local time.
 
+<p align="center">
+  <img src="screenshots/demo.gif" width="760" alt="心形时钟动画演示 / heart clock demo">
+</p>
+
 | 白天 Day | 夜晚 Night |
 |---|---|
 | ![day](screenshots/day.png) | ![night](screenshots/night.png) |
