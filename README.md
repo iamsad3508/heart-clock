@@ -13,7 +13,8 @@ A heart-shaped dot-matrix clock. Plain Canvas, no dependencies, one HTML file. T
 ## 特性 / Features
 
 - 4×7 心形点阵显示 `HH:MM:SS`，冒号也是心
-- 秒数变化时，落位的心会飘散开来，被风吹着慢慢下落（每颗心大小、旋转都不同）
+- 心一律正立：飞入过程不旋转，落位即正；飘散出去后才翻滚旋转
+- 秒数变化时，落位的心会飘散开来，被风吹着慢慢下落（与数字里的心同尺寸）
 - **昼夜主题**：07:00–18:00 白底，其余时间深色底，两端各留 1 小时渐变，不会硬切
 - 背景空心心形矩阵、星光、红心辉光都会跟着主题一起过渡
 - 高度自适应：按窗口宽高分别二分求最大尺寸，手机/桌面都铺满
@@ -52,11 +53,12 @@ const THEME = {
 bg / hollow / stroke / star / glow / edge
 ```
 
-尺寸占比（默认 70%）：
+尺寸占比（默认 70%）与灰色点阵开关：
 
 ```js
 const MAX_WIDTH_RATIO  = 0.70;
 const MAX_HEIGHT_RATIO = 0.70;
+const SHOW_HOLLOW_GRID = true;   // false = 只留亮着的红心，去掉底层灰色心形
 ```
 
 ## 预览指定主题 / Force a theme
@@ -70,7 +72,8 @@ const MAX_HEIGHT_RATIO = 0.70;
 
 - `daylightAt()` 把本地时间映射成 0–1 的白昼程度，`smooth()` 做平滑过渡；`syncTheme()` 每帧检查，只有变化超过阈值才更新 CSS 变量和爱心精灵，避免每帧重绘开销
 - 心形精灵（空心/实心）在离屏 canvas 上预渲染，绘制时只做 `drawImage` 缩放
-- 飘散的粒子在出生时固定尺寸系数（`sizeMul`），不会每帧重新随机——否则会形成每秒 60 次的大小闪烁
+- 飘散的粒子在出生时固定尺寸系数（`sizeMul`），不会每帧重新随机——否则会形成每秒 60 次的大小闪烁；释放时 `sizeMul = 1`，飘出后与数字里的心同尺寸
+- 所有心的初始 `rot = 0`，飞入过程不旋转；`release()` 才赋予旋转，`stable` 状态另有最短角度收敛保底
 - `clearRect` 留透明，底色由 `--bg` CSS 变量提供，主题切换时不会闪黑
 
 ## 许可证 / License

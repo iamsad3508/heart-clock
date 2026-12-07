@@ -32,6 +32,7 @@
 // ============================================================
 const MAX_WIDTH_RATIO  = 0.70;  // 占窗口宽度的比例（0~1）
 const MAX_HEIGHT_RATIO = 0.70;  // 占窗口高度的比例
+const SHOW_HOLLOW_GRID = true;  // 是否显示底层灰色空心心形点阵
 
 // ============================================================
 //  昼夜主题
@@ -266,8 +267,8 @@ class Particle {
     this.tx = tx ?? x; this.ty = ty ?? y;
     this.vx = 0; this.vy = 0;
     this.mode = mode || 'stable';
-    this.rot = Math.random() * Math.PI * 2;
-    this.rotSpd = (Math.random() - 0.5) * 0.035;
+    this.rot = 0;                // 出生即正立，不再先歪后摆正
+    this.rotSpd = 0;             // 飞入过程不旋转（飘散时才由 release() 赋予旋转）
     this.size = 10; this.alpha = 0.88;
     this.sizeMul = 1;            // 固定尺寸系数（每帧再随机会让飘散的心闪烁跳动）
     this.curAlpha = mode === 'flyIn' ? 0 : 0.88;
@@ -292,7 +293,7 @@ class Particle {
     this.vx += (Math.random() - 0.5) * vxR;
     this.vy += (Math.random() - 0.8) * vyR;
     this.age = 0; this.life = 160 + Math.random() * 320;
-    this.sizeMul = 0.6 + Math.random() * 0.35;   // 每颗心大小不同，但生成后就定住
+    this.sizeMul = 1;            // 飘出去后保持与数字里相同的大小
     this.rotSpd = (Math.random() - 0.5) * 0.09; this.curAlpha = this.alpha;
   }
 
@@ -317,7 +318,13 @@ class Particle {
       this.fltPh += this.fltSpd;
       this.x = this.tx + Math.sin(this.fltPh) * this.fltAx;
       this.y = this.ty + Math.cos(this.fltPh * 1.25) * this.fltAy;
-      this.rot += Math.sin(this.fltPh * 0.65) * 0.0025;
+      // 落位后一律摆正：旋转沿最短角度路径收敛到 0
+      if (this.rot !== 0) {
+        const TAU = Math.PI * 2;
+        this.rot -= Math.round(this.rot / TAU) * TAU;
+        this.rot *= 0.88;
+        if (Math.abs(this.rot) < 0.008) this.rot = 0;
+      }
       this.curAlpha = this.alpha;
       return;
     }
@@ -544,7 +551,7 @@ function animate(ts) {
 
   ctx.clearRect(0, 0, W, H);
   for (const s of stars) s.draw(ctx);
-  drawHollowGrid(layout);
+  if (SHOW_HOLLOW_GRID) drawHollowGrid(layout);
   for (const p of freePs) p.draw(ctx);
   for (const p of colonPs) p.draw(ctx);
   for (const s of slots) s.drawAll(ctx);
